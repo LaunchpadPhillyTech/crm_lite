@@ -59,6 +59,7 @@ components/            # ContactList, ContactForm, PipelineBoard, DealCard
 app/contacts/          # contacts list + detail pages
 app/deals/              # pipeline board page
 app/api/contacts/, app/api/deals/   # REST-ish API routes (GET/POST/PATCH/DELETE)
+project-notes/         # course materials: starter tickets, setup instructions, student status log
 ```
 
 ## Conventions
@@ -67,8 +68,10 @@ app/api/contacts/, app/api/deals/   # REST-ish API routes (GET/POST/PATCH/DELETE
 - Add `@@index` on any column you'll frequently filter/group by (see `stage`,
   `contactId`, `company` in the schema).
 - API routes return the model JSON directly — no `{ data: ... }` wrapper envelope.
-- Server components fetch directly via `prisma`; client components (forms) call
-  the `/api/*` routes and `router.refresh()` afterward.
+- Server components fetch directly via `prisma` and set `export const dynamic =
+  "force-dynamic"` (data changes on every request, so pages opt out of static
+  rendering); client components (forms) call the `/api/*` routes and
+  `router.refresh()` afterward.
 - Dynamic route params are async (Next.js 16): `{ params }: { params: Promise<{ id: string }> }`,
   so handlers/pages must `await params` before use.
 
@@ -83,5 +86,7 @@ app/api/contacts/, app/api/deals/   # REST-ish API routes (GET/POST/PATCH/DELETE
 
 ## How to pick up work
 
-1. Keep changes small and scoped to a single, reviewable diff.
-2. Run `pnpm dev` and check your change in the browser before considering it done.
+1. Starter tickets live in `project-notes/ISSUES.md` — each is scoped to
+   roughly one file or one small component.
+2. Keep changes small and scoped to a single, reviewable diff.
+3. Run `pnpm dev` and check your change in the browser before considering it done.
