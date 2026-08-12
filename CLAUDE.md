@@ -37,6 +37,8 @@ checking the browser, plus `pnpm lint` and `pnpm build` for type/compile errors.
 - Prisma 7 + Postgres, via `@prisma/adapter-pg`
 - The generated Prisma client lives at `lib/generated/prisma` — always import it as
   `@/lib/generated/prisma/client`, never `@prisma/client` directly.
+- Prisma config lives in `prisma.config.ts` (Prisma 7 moved it out of `package.json`).
+  It declares a `migrations.path`, but that's unused — see "What NOT to touch" below.
 - Plain CSS (`app/globals.css`), no component library — keeps the code readable
   while pairing with Claude Code.
 
@@ -53,6 +55,7 @@ checking the browser, plus `pnpm lint` and `pnpm build` for type/compile errors.
 ```text
 prisma/schema.prisma   # data model
 prisma/seed.ts         # demo data
+prisma.config.ts       # Prisma 7 config (schema path, datasource url)
 lib/prisma.ts          # Prisma client singleton — import `prisma` from here
 lib/format.ts          # money/date formatting + stage label/order constants
 components/            # ContactList, ContactForm, PipelineBoard, DealCard
