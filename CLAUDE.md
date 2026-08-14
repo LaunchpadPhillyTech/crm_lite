@@ -85,3 +85,13 @@ app/api/contacts/, app/api/deals/   # REST-ish API routes (GET/POST/PATCH/DELETE
 
 1. Keep changes small and scoped to a single, reviewable diff.
 2. Run `pnpm dev` and check your change in the browser before considering it done.
+
+## Customer briefs
+
+For any request to summarize, brief, or snapshot a contact/customer (e.g.
+"give me a brief on X," "what's the status of Y's deal"), invoke the
+`customer-brief` Skill or the `customer-brief-agent` Agent explicitly —
+do not run `scripts/customer-brief.ts` directly from memory of what the
+skill says. Explicit invocation is what keeps the boundaries in
+`.claude/agents/brief-agent.md` (read-only, no fabrication, no bulk export,
+etc.) actually enforced rather than just recited.

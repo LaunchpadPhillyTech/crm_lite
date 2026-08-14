@@ -1,4 +1,5 @@
-# CRM Lite — Codebase Explanation
+# CRM Lite — Codebase Explanation 
+# (Before name changes to Launchpad Philly)
 
 ## What this is
 
