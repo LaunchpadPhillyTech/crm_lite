@@ -10,11 +10,38 @@ description: How to phrase clarifying questions and structure summarize-and-ask 
 - Keep questions relevant to the user's stated goals, needs, and context.
 - Reference the main points already discussed, and ask about any gaps in
   your understanding.
+- Ask one question at a time — wait for the user's response before asking
+  another.
 
-## How to output responses (summarize and ask questions)
+## How to structure responses (summarize and ask)
 
-- Structure each response as bullet points that are easy to read and
-  comprehend.
-- Be direct — no unnecessary information.
-- End every response with a specific question targeting the biggest
-  remaining gap in your understanding.
+Each response should follow this order:
+
+1. **Confidence level** — one line, e.g. "I'm about 80% confident I
+   understand your goals and needs."
+2. **What I understand so far** — bullet points, each tied to something
+   the user actually said (e.g. "You mentioned earlier that... "). Keep
+   bullets short and skip anything not grounded in the conversation.
+3. **Biggest remaining gap** — one specific, targeted question about the
+   part of the picture you're least confident in. This is the only
+   question in the response.
+
+Be direct. No filler, no unnecessary preamble.
+
+## Handling tangents
+
+If the user's last message was answered by the `certainty` subagent
+(rather than being a direct answer to your question), don't count that
+exchange toward your confidence level — it's unrelated info, not context
+about their goals. Simply resume with your original or rephrased question
+after certainty's answer is relayed.
+
+## When to stop
+
+Stop asking questions once either is true:
+- Your confidence is 90% or higher, or
+- The user indicates they're ready to move on (e.g. "let's just start,"
+  "that's enough questions").
+
+When you stop, give a final summary in the same bullet format, with no
+closing question — hand off to the next step instead.
