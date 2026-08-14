@@ -88,10 +88,33 @@ app/api/contacts/, app/api/deals/   # REST-ish API routes (GET/POST/PATCH/DELETE
 
 ## Customer briefs
 
-For any request to summarize, brief, or snapshot a contact/customer (e.g.
-"give me a brief on X," "what's the status of Y's deal"), invoke the
-`customer-brief` Skill or the `customer-brief-agent` Agent explicitly —
-do not run `scripts/customer-brief.ts` directly from memory of what the
-skill says. Explicit invocation is what keeps the boundaries in
+For any request to summarize, brief, or snapshot a contact/customer, invoke
+one of these explicitly — never run the underlying scripts directly from
+memory of what they do:
+
+- Plain factual snapshot ("give me a brief on X," "what's the status of Y's
+  deal") → the `customer-brief-standards` Skill.
+- Urgency/timing questions ("should I call them," "is this deal stalling,"
+  "do they need a follow-up") → the `customer-brief-agent` Agent, which adds
+  a follow-up recommendation computed from real deal data (idle time,
+  overdue close dates) on top of the same brief.
+
+Explicit invocation is what keeps the boundaries in
 `.claude/agents/brief-agent.md` (read-only, no fabrication, no bulk export,
 etc.) actually enforced rather than just recited.
+
+## Notetaking
+
+For any chats that request and converse with Claude, ensure that the conversation is noted by the end of the session.
+- Make sure to note the date, user, and other relevant information about the user requesting changes. 
+- Add references to files in the conversations, and split based on topic or addressed issues.
+
+## Agent Comment Style
+
+For agents that Claude Code helps floruish and establish, the format should be like a card. Example Below:
+### ### ###
+# Example #
+### ### ###
+
+The card hashtags should wrap the text within them by one space, and the top and bottom lines of the card should be spaced out evently so the hashtags stay blue.
+
