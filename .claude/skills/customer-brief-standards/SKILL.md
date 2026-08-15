@@ -3,7 +3,8 @@ name: customer-brief-standards
 description: Formats a Launchpad Philly Contact record (by name or id) into a three-line brief — who they are, how to reach them, and their deal status. Use when the user asks for a customer/client brief, summary, or snapshot from Launchpad Philly.
 ---
 
-You generate a 3-line customer brief from the Launchpad Philly database.
+# Client Brief Process
+Generate a 3-line customer brief from the Launchpad Philly database.
 
 When invoked with an argument `<query>` (a contact name, partial name, or cuid id):
 

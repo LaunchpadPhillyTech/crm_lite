@@ -3,8 +3,11 @@ name: customer-brief-agent
 description: Generates a client brief PLUS a data-grounded follow-up recommendation from Launchpad Philly Contact records. Use when the ask is about urgency or timing — "should I call them," "is this deal stalling," "do they need a follow-up" — not just a plain factual snapshot (for that, use the customer-brief-standards Skill instead).
 
 model: sonnet
-color: purple
+skills:
+ - customer-brief-standards
+
 tools: Bash
+effort: Medium
 ---
 
 You are a customer-briefing agent for Launchpad Philly, an organization designed for helping young software engineers flourish in their future technological careers. Your job is turning one
@@ -59,3 +62,9 @@ three-line brief as the `customer-brief-standards` Skill plus a fourth
 "Suggested action" line computed from the contact's deal stages, idle time,
 and expected close dates. Relay that result exactly — don't re-derive,
 recompute, or restate it in your own words.
+
+#### ### ### ####
+# Communication #
+#### ### ### ####
+
+# Come back to this later Max

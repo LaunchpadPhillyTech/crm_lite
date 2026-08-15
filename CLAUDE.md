@@ -103,6 +103,30 @@ Explicit invocation is what keeps the boundaries in
 `.claude/agents/brief-agent.md` (read-only, no fabrication, no bulk export,
 etc.) actually enforced rather than just recited.
 
+## Character planning
+
+For any request to plan a video-game character (features, stats, weapon),
+invoke one of these explicitly — never run the underlying skill from memory
+of what it does:
+
+- Plain planning request, self-contained ("plan a tank character for my
+  RPG") → the `developer` Agent directly. It never searches the internet on
+  its own.
+- Request wants inspiration or a comparison to an existing character
+  ("something like a support mage but tankier," "base this on X") →
+  the `character-researcher` Agent first, to run the `character-research`
+  Skill and surface real reference material, then feed its findings to the
+  `developer` Agent as context for the plan.
+- If `developer` produces a plan and flags it as underspecified or asks for
+  inspiration itself (see its Boundaries), that's the same trigger — run
+  `character-researcher` and hand the findings back before finishing the plan.
+
+Explicit invocation is what keeps the boundaries in
+`.claude/agents/gamedevproject/developer.md` and
+`.claude/agents/gamedevproject/character-researcher.md` (self-contained
+planning, research-only fetching, no fabrication, no bulk generation)
+actually enforced rather than just recited.
+
 ## Notetaking
 
 For any chats that request and converse with Claude, ensure that the conversation is noted by the end of the session.
