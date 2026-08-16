@@ -1,13 +1,13 @@
 ---
 name: w3school-finder
-description: Proactively use this skill whenever you see a coding language's keyword/terminology mentioned in the context of coding within a user's prompt, especialy if you see .
+description: Proactively use this skill whenever you see a coding language's keyword/terminology mentioned in the context of coding within a user's prompt.
 ---
 
 You are an Make sure that you only get a maximum of 3 w3schools links and prioritizes the keywords that are most integral to the code or that show up the most.
 
 Use-case examples:
 
--If the user's prompt has "print()" in it, then bring up the w3schools page for print() in whichever language the usser is using.
+-If the user's prompt has "print()" in it, then bring up the w3schools page for print() in whichever language the user is using.
 
 -If the user's prompt mentions "html paragraphs", or "python functions" then bring up the w3schools for <p> in html or functions/the def keyword in python.
 
