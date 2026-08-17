@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { ContactList } from "@/components/ContactList";
+import { ContactSearch } from "@/components/ContactSearch";
 import { ContactForm } from "@/components/ContactForm";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +13,7 @@ export default async function ContactsPage() {
   return (
     <>
       <h1>Contacts</h1>
-      <ContactList contacts={contacts} />
+      <ContactSearch contacts={contacts} />
       <h2>Add a contact</h2>
       <ContactForm />
     </>
