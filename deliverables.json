@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cal1",
+    "title": "Launchpad Summer Internship Presentations",
+    "category": "milestone",
+    "due_date": "2026-08-19",
+    "status": "not_submitted"
+  },
+  {
+    "id": "cal2",
+    "title": "Launchpad Talent in Action: Intern Showcase",
+    "category": "milestone",
+    "due_date": "2026-08-19",
+    "status": "not_submitted"
+  },
+  {
+    "id": "cal3",
+    "title": "Technical Interview - slot A (accepted, 4:00 PM)",
+    "category": "milestone",
+    "due_date": "2026-08-20",
+    "status": "not_submitted"
+  },
+  {
+    "id": "cal4",
+    "title": "Technical Interview - slot B (accepted, 10:30 AM)",
+    "category": "milestone",
+    "due_date": "2026-08-24",
+    "status": "not_submitted"
+  }
+]
