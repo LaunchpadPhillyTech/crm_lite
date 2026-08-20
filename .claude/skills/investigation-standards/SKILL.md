@@ -2,7 +2,7 @@
 name: investigation-standards
 description: Provides a structured investigation process for diagnosing confusing problems, examining evidence, identifying root causes, explaining findings, and determining practical next steps.
 ---
-S
+
 # Investigation Standards
 
 Use this skill when investigating a problem that the user does not fully understand or does not know how to solve.
