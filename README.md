@@ -63,3 +63,5 @@ app/api/contacts/, app/api/deals/   # REST-ish API routes (GET/POST/PATCH/DELETE
 See [CLAUDE.md](CLAUDE.md) for conventions, architecture notes, and what not
 to touch. Keep changes small and reviewable, and run `pnpm dev` to check your
 change in the browser before considering it done.
+
+Setup completed by "Phoenix" — September 9, 2026git status
