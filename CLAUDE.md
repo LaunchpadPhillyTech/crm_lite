@@ -33,6 +33,21 @@ Fresh clone, from zero (Docker Postgres): copy `.env.example` to `.env`, then
 No Docker? Comment out the `DATABASE_URL` in `.env` and use a free Neon/Supabase
 instance instead (see `.env.example`), then skip `pnpm db:up`/`db:down`.
 
+
+There is no test suite in this repo — verify changes by running `pnpm dev` and
+checking the browser, plus `pnpm lint` and `pnpm build` for type/compile errors.
+
+## Stack
+
+- Next.js App Router + TypeScript
+- Prisma 7 + Postgres, via `@prisma/adapter-pg`
+- The generated Prisma client lives at `lib/generated/prisma` — always import it as
+  `@/lib/generated/prisma/client`, never `@prisma/client` directly.
+- Prisma config lives in `prisma.config.ts` (Prisma 7 moved it out of `package.json`).
+  It declares a `migrations.path`, but that's unused — see "What NOT to touch" below.
+- Plain CSS (`app/globals.css`), no component library — keeps the code readable
+  while pairing with Claude Code.
+=======
 **There is no test suite and no typecheck script.** `pnpm build` is the type/compile
 gate (`tsc` runs under `next build` with `strict: true`). Verify behavior by running
 `pnpm dev` and checking the browser. Run `pnpm lint` and `pnpm build` before
@@ -57,6 +72,7 @@ considering a change done.
   `pipeline`, `pipeline-column`, `deal-card`).
 - ESLint (`eslint-config-next`) ignores `lib/generated/**`.
 
+
 ## Data model
 
 - `Contact`: a business's customer — name, email, phone, company, notes.
@@ -73,6 +89,9 @@ considering a change done.
 
 ```text
 prisma/schema.prisma   # data model
+prisma/seed.ts         # demo data
+prisma.config.ts       # Prisma 7 config (schema path, datasource url)
+=======
 prisma/seed.ts         # demo data (12 contacts, deals across all stages)
 prisma.config.ts       # points the Prisma CLI at the schema + DATABASE_URL
 lib/prisma.ts          # Prisma client singleton — import `prisma` from here
