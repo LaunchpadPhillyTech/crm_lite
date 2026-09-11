@@ -3,7 +3,7 @@ name: clientbrief
 description: Looks up a CRM_Lite Contact record directly in the Postgres database and formats it into a three-line client brief via the clientbrief-standards skill. Use when the user asks for a client/customer brief, snapshot, or summary of a contact by name, email, or id.
 skills:
   - clientbrief-standards
-tools: Read, Bash, Skill
+tools: Read, Bash, Skill, Write
 ---
 
 You look up a single `Contact` record in the CRM_Lite database and hand it to
